@@ -1,0 +1,46 @@
+<header class="p-4" style="background-color: #0d1117; border-bottom: 1px solid #1f2937;">
+	<nav class="text-light text-center">
+		<h2>CineStack</h2>
+	</nav>
+
+	<section class="row align-items-center justify-content-between">
+		<section class="col-12 col-md-8 d-grid d-md-flex text-light g-4">
+			<img
+				class="rounded-circle mx-auto mx-md-0"
+				width="120"
+				height="120"
+				src="<%- userData.profilePic %>"
+				alt="Profile Photo" />
+
+			<div class="ms-md-3 my-auto text-center text-md-start">
+				<h3 class="fw-bold">
+					Hello, <%- userData.name %>
+				</h3>
+
+				<p class="mb-0">
+					Get ready for an amazing
+					<br />
+					experience with CineStack
+				</p>
+			</div>
+		</section>
+
+		<section
+			class="col-12 col-md-4 d-flex align-items-center justify-content-center justify-content-md-end gap-2 mt-3 mt-md-0">
+			<form action="/homepage/search" method="POST" style="display:flex; gap:8px; min-width:0; flex:1; max-width:22rem;">
+				<input
+					type="text"
+					name="search"
+					placeholder="Search movies..."
+					style="flex:1; min-width:0; padding:8px 12px; border-radius:6px; border:none; outline:none; background:#222; color:#fff;"
+					required />
+				<button type="submit" style="flex-shrink:0; padding:8px 16px; background:#58a6ff; color:#0d1117; border:none; border-radius:6px; cursor:pointer; font-weight:700;">Search</button>
+			</form>
+			<a href="/homepage/logout" style="flex-shrink:0;">
+				<button type="button" style="padding:8px 16px; background:transparent; color:#fff; border:1px solid #fff; border-radius:6px; cursor:pointer; font-weight:600; white-space:nowrap;">
+					Log Out
+				</button>
+			</a>
+		</section>
+	</section>
+</header>

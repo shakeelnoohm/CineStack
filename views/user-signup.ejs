@@ -1,0 +1,150 @@
+<%- include("./layout/header.ejs") %>
+
+<body
+	id="body-signup"
+	class="bg-poster-img text-light d-flex align-items-center justify-content-center p-4">
+
+	<div class="gradient-background-darken"></div>
+
+	<div class="wrapper col-12 col-sm-10 col-md-8 col-lg-6 col-xxl-5 mx-auto">
+		<div class="row input-group-width m-0">
+
+			<div class="mb-4">
+				<h1 class="text-primary fw-bold display-5 mb-2">
+					Create Account
+				</h1>
+
+				<p class="text-light-emphasis mb-0">
+					Join CineStack and start building your personal movie collection.
+				</p>
+			</div>
+
+			<form
+				action="/signup/submit"
+				method="POST"
+				class="bg-black bg-opacity-50 p-4 rounded-4 shadow-lg"
+				novalidate>
+
+				<div class="mb-3">
+					<input
+						type="text"
+						id="username"
+						name="username"
+						class="form-control"
+						placeholder="Username"
+						required />
+				</div>
+
+				<div class="mb-3">
+					<input
+						type="email"
+						id="email"
+						name="email"
+						class="form-control"
+						placeholder="Email Address"
+						required />
+				</div>
+
+				<div class="mb-3">
+					<select
+						class="form-select"
+						name="gender">
+
+						<option value="" selected disabled>
+							Select Gender
+						</option>
+
+						<option value="Male">Male</option>
+						<option value="Female">Female</option>
+						<option value="Rather not say">Rather not say</option>
+					</select>
+				</div>
+
+				<div class="mb-3">
+					<input
+						type="number"
+						id="age"
+						name="age"
+						class="form-control"
+						placeholder="Age"
+						min="1" />
+				</div>
+
+				<div class="mb-3">
+					<input
+						type="password"
+						id="password"
+						name="password"
+						class="form-control"
+						placeholder="Password"
+						required />
+				</div>
+
+				<div class="mb-4">
+					<input
+						type="password"
+						id="c-password"
+						name="cPassword"
+						class="form-control"
+						placeholder="Confirm Password"
+						required />
+				</div>
+
+				<div class="mb-4 form-check">
+					<input
+						type="checkbox"
+						class="form-check-input"
+						id="privacyCheck"
+						required />
+
+					<label
+						class="form-check-label text-light"
+						for="privacyCheck">
+
+						I agree to the Privacy Policy
+					</label>
+				</div>
+
+				<button
+					type="submit"
+					class="btn btn-primary fw-semibold">
+
+					Sign Up
+				</button>
+
+				<p class="text-center mt-4 mb-0">
+					<a
+						href="/login"
+						class="text-decoration-none text-light">
+
+						Already have an account?
+						<b class="text-primary">Log In</b>
+					</a>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<section
+		style="position: fixed; bottom: 1rem; right: 1rem; max-width: 30rem">
+
+		<% if (message) { %>
+
+		<div
+			class="alert alert-danger alert-dismissible fade show shadow-lg"
+			role="alert">
+
+			<%= message %>
+
+			<button
+				type="button"
+				class="btn-close"
+				data-bs-dismiss="alert"
+				aria-label="Close"></button>
+		</div>
+
+		<% } %>
+	</section>
+</body>
+
+<%- include("./layout/footer.ejs") %>

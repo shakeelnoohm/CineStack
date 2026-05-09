@@ -1,49 +1,77 @@
 const mongoose = require("mongoose");
 
-const URL = process.env.MONOGODB_URL;
+const URL = process.env.MONGODB_URL;
+
+// Connect MongoDB
 mongoose
 	.connect(URL)
 	.then(() => {
-		console.log("Connected");
+		console.log("MongoDB Connected");
 	})
-	.catch(() => {
-		console.log("Connection failed");
+	.catch((error) => {
+		console.log("MongoDB Connection Failed");
+		console.log(error);
 	});
 
-const loginSchema = new mongoose.Schema({
-	name: {
-		type: String,
-		required: true,
-	},
-	email: {
-		type: String,
-		required: true,
-	},
-	password: {
-		type: String,
-		required: true,
-	},
-	age: {
-		type: Number,
-	},
-	gender: {
-		type: String,
-	},
-	admin: {
-		type: Boolean,
-		required: true,
-	},
-	profilePic: {
-		type: String,
-	},
-	moviesWatched: {
-		type: Array,
-	},
-	moviesLater: {
-		type: Array,
-	},
-});
+// User Schema
+const loginSchema = new mongoose.Schema(
+	{
+		name: {
+			type: String,
+			required: true,
+			trim: true,
+		},
 
-const collection = new mongoose.model("users", loginSchema);
+		email: {
+			type: String,
+			required: true,
+			unique: true,
+			lowercase: true,
+			trim: true,
+		},
 
-module.exports = collection;
+		password: {
+			type: String,
+			required: true,
+		},
+
+		age: {
+			type: Number,
+			default: null,
+		},
+
+		gender: {
+			type: String,
+			default: "Rather not say",
+		},
+
+		admin: {
+			type: Boolean,
+			default: false,
+		},
+
+		profilePic: {
+			type: String,
+			default:
+				"https://med.gov.bz/wp-content/uploads/2020/08/dummy-profile-pic.jpg",
+		},
+
+		moviesWatched: {
+			type: [String],
+			default: [],
+		},
+
+		moviesLater: {
+			type: [String],
+			default: [],
+		},
+	},
+	{
+		timestamps: true,
+	}
+);
+
+// Model
+const User = mongoose.model("users", loginSchema);
+
+module.exports = User;

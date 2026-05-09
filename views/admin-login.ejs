@@ -1,0 +1,71 @@
+<%- include("./layout/header.ejs") %>
+
+<body
+	id="body-admin-login"
+	class="bg-dark text-light d-flex align-items-center justify-content-center p-4 min-vh-100">
+	<div class="wrapper row input-group-width my-auto">
+		<div class="row flex-grow-1 bg-primary p-sm-4 p-4 m-0 rounded-4 shadow-lg">
+			<div class="text-center mb-4">
+				<h1 class="fw-bold text-light">CineStack Admin</h1>
+				<p class="text-light opacity-75 m-0">
+					Login to manage users and platform settings
+				</p>
+			</div>
+
+			<form action="/admin/submit" method="POST" novalidate>
+				<div class="mb-3">
+					<input
+						type="text"
+						class="form-control"
+						id="adminName"
+						name="adminName"
+						placeholder="Admin Username"
+						required />
+				</div>
+
+				<div class="mb-4">
+					<input
+						type="password"
+						class="form-control"
+						id="adminPassword"
+						name="adminPassword"
+						placeholder="Password"
+						required />
+				</div>
+
+				<button type="submit" class="btn btn-dark">
+					Log In
+				</button>
+
+				<p class="text-center mt-4 mb-0">
+					<a
+						href="/login"
+						class="text-light text-decoration-none">
+						Back to User Login
+					</a>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<section
+		style="position: fixed; bottom: 1rem; right: 1rem; max-width: 30rem">
+		<% if (message) { %>
+
+		<div
+			class="alert alert-danger alert-dismissible fade show"
+			role="alert">
+			<%= message %>
+
+			<button
+				type="button"
+				class="btn-close"
+				data-bs-dismiss="alert"
+				aria-label="Close"></button>
+		</div>
+
+		<% } %>
+	</section>
+</body>
+
+<%- include("./layout/footer.ejs") %>

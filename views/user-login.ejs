@@ -1,0 +1,98 @@
+<%- include("./layout/header.ejs") %>
+
+<body class="bg-poster-img text-light d-flex align-items-center justify-content-center p-4">
+	<div class="gradient-background-darken"></div>
+
+	<div class="wrapper col-12 col-sm-10 col-md-8 col-lg-6 col-xxl-5 mx-auto">
+		<div class="row input-group-width m-0 mx-auto">
+
+			<div class="mb-4 text-center">
+				<h1 class="text-primary fw-bold display-5 mb-2">CineStack</h1>
+
+				<p class="text-light-emphasis fs-6 mb-0">
+					Track movies, build watchlists, and manage your personal movie collection.
+				</p>
+			</div>
+
+			<form
+				action="/login/submit"
+				method="POST"
+				class="col-12 bg-black bg-opacity-50 p-4 rounded-4 shadow-lg backdrop-blur"
+				novalidate>
+
+				<div class="mb-3">
+					<input
+						type="text"
+						class="form-control"
+						id="username"
+						name="username"
+						placeholder="Username"
+						required />
+				</div>
+
+				<div class="mb-3">
+					<input
+						type="password"
+						class="form-control"
+						id="password"
+						name="password"
+						placeholder="Password"
+						required />
+				</div>
+
+				<div class="mb-4 form-check">
+					<input
+						type="checkbox"
+						class="form-check-input"
+						id="rememberMe"
+						checked />
+
+					<label
+						class="form-check-label text-light"
+						for="rememberMe">
+						Remember Me
+					</label>
+				</div>
+
+				<button
+					type="submit"
+					class="btn btn-primary fw-semibold">
+					Log In
+				</button>
+
+				<p class="text-center mt-4 mb-0">
+					<a
+						href="/signup"
+						class="text-decoration-none text-light">
+
+						Don’t have an account?
+						<b class="text-primary">Sign Up</b>
+					</a>
+				</p>
+			</form>
+		</div>
+	</div>
+
+	<section
+		style="position: fixed; bottom: 1rem; right: 1rem; max-width: 30rem">
+
+		<% if (message) { %>
+
+		<div
+			class="alert alert-danger alert-dismissible fade show shadow-lg"
+			role="alert">
+
+			<%= message %>
+
+			<button
+				type="button"
+				class="btn-close"
+				data-bs-dismiss="alert"
+				aria-label="Close"></button>
+		</div>
+
+		<% } %>
+	</section>
+</body>
+
+<%- include("./layout/footer.ejs") %>

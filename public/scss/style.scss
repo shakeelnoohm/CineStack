@@ -1,0 +1,211 @@
+/* =========================================
+   Background
+========================================= */
+
+.bg-poster-img {
+	background-color: black;
+	min-width: 100vw;
+	min-height: 100vh;
+
+	position: relative;
+	isolation: isolate;
+}
+
+.bg-poster-img::after {
+	content: "";
+
+	position: absolute;
+	inset: 0;
+	z-index: -1;
+
+	background-color: #212529;
+	background-image: url("/static/assets/img/bg-movie-poster.webp");
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+
+	opacity: 0.15;
+}
+
+/* Mobile */
+@media screen and (max-width: 580px) {
+	#body-signup::after {
+		background-image: none;
+		opacity: 1;
+	}
+}
+
+/* =========================================
+   Bootstrap Variable Overrides
+========================================= */
+
+/* Colors */
+$primary: #ed462f;
+$dark: #171717;
+
+/* Global */
+$border-radius: 1rem;
+$btn-font-size: 1rem;
+
+/* Input */
+$input-bg: hsla(0, 0%, 100%, 0.15);
+$input-border-width: 0;
+$input-color: white;
+$input-placeholder-color: hsla(0, 0%, 100%, 0.5);
+$input-height: 3rem;
+
+/* Checkbox */
+$form-check-input-border: none;
+
+/* Buttons */
+$btn-font-weight: bold;
+
+/* Alerts */
+$alert-border-width: 0;
+
+/* Tooltips */
+$tooltip-opacity: 0.85;
+
+/* Import Bootstrap */
+@import "../../node_modules/bootstrap/scss/bootstrap";
+
+/* =========================================
+   Buttons
+========================================= */
+
+.btn {
+	height: 3rem;
+	width: 100%;
+	color: white;
+}
+
+.btn:hover {
+	color: white;
+}
+
+.btn--max-width {
+	max-width: 15rem;
+}
+
+.btn-dark-half {
+	background-color: hsla(0, 0%, 100%, 0.05);
+}
+
+.btn-circle {
+	width: 5rem;
+	height: 5rem;
+
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+/* =========================================
+   Forms
+========================================= */
+
+.form-control,
+.form-select,
+select {
+	height: 3rem;
+}
+
+/* =========================================
+   Gradient Overlay
+========================================= */
+
+.gradient-background-darken {
+	position: fixed;
+	top: 0;
+	right: 0;
+	z-index: -1;
+
+	width: 100vw;
+	height: 100vh;
+
+	background-image: linear-gradient(
+		to right,
+		black,
+		rgba(0, 0, 0, 0)
+	);
+}
+
+/* =========================================
+   Layout Helpers
+========================================= */
+
+.input-group-width {
+	width: min(100%, 25rem);
+}
+
+/* =========================================
+   Cards
+========================================= */
+
+.main-card {
+	width: 18rem;
+}
+
+.text-limit-dot {
+	display: inline-block;
+
+	width: 180px;
+
+	overflow: hidden;
+	white-space: nowrap;
+	text-overflow: ellipsis;
+}
+
+/* Movie Card */
+
+.movie-card {
+	width: 15rem;
+	aspect-ratio: 15 / 28;
+
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.movie-card--bottom-sec {
+	background-color: rgba(0, 0, 0, 0.43);
+	backdrop-filter: blur(20px);
+
+	border-radius: 0 0 1rem 1rem;
+}
+
+/* =========================================
+   Scrollbar Hide
+========================================= */
+
+.overflow-auto::-webkit-scrollbar {
+	display: none;
+}
+
+.overflow-auto {
+	-ms-overflow-style: none;
+	scrollbar-width: none;
+}
+
+/* =========================================
+   Alerts Animation
+========================================= */
+
+.alert {
+	transform: scale(0);
+
+	animation: pop-up 0.5s forwards;
+	animation-timing-function: cubic-bezier(0.86, 0, 0.07, 1);
+}
+
+@keyframes pop-up {
+	0% {
+		transform: translateY(200%);
+		opacity: 0;
+	}
+
+	100% {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
